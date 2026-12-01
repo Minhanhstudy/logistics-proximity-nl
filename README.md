@@ -149,7 +149,7 @@ as exactly 0. Full table for all thresholds: `results/montecarlo_summary.csv`.
 │   ├── 01_growth_analysis.py      analysis 1 (+ figure 1)
 │   └── 02_proximity_montecarlo.py analysis 2 (+ figure 2)
 ├── figures/
-│   ├── fig1_growth_model.pdf
+│   ├── fig1_growth_logistics.pdf
 │   └── fig2_proximity_montecarlo.pdf
 ├── results/                       CSV tables behind every number above
 └── docs/                          website (index.html + PNG copies of the figures)
