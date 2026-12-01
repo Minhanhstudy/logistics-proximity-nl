@@ -267,6 +267,11 @@ footer{
 }
 
 .eqn math{font-size:1.12em}
+/* Multi-line equations: one formula per line, left-aligned */
+.eqm math[display="block"]{display:inline math}
+.eqm mtable{width:auto}
+.eqm mtd{text-align:left;padding:0;height:2.8em;vertical-align:middle}
+
 math{font-size:1.06em}
 
 h3.part{
@@ -460,23 +465,22 @@ html,body{
   <h3 class="part">Part 1. Dynamical systems</h3>
 
   <div class="variable-list">
-    <div><var>N(t)</var> : the cumulative stock of logistics buildings at year <var>t</var>.</div>
-    <div><var>t</var> : time, measured in years.</div>
-    <div><var>r</var> : the intrinsic growth rate of the building stock.</div>
-    <div><var>K</var> : the carrying capacity, or maximum stock level predicted by the model.</div>
-    <div><var>dN/dt</var> : the rate of change of the cumulative stock over time.</div>
-    <div><var>f(N)</var> : the function describing the growth dynamics.</div>
-    <div><var>N*</var> : an equilibrium value where <var>dN/dt = 0</var>.</div>
-    <div><var>f′(N*)</var> : the derivative used to determine the stability of an equilibrium.</div>
-    <div><var>t₀</var> : the midpoint year of the logistic curve, when <var>N = K/2</var>.</div>
-    <div><var>e</var> : Euler’s number, the base of the natural exponential function.</div>
+    <div><var>N(t)</var> : number of buildings built up to year <var>t</var>.</div>
+    <div><var>r</var> : growth rate (per year).</div>
+    <div><var>K</var> : carrying capacity (saturation level).</div>
+    <div><var>f(N)</var> = <var>dN/dt</var> : growth per year.</div>
+    <div><var>N*</var> : equilibrium, where <var>dN/dt</var> = 0.</div>
+    <div><var>f′(N*)</var> : sign gives stability (&lt; 0 stable, &gt; 0 unstable).</div>
+    <div><var>t</var><sub>0</sub> : midpoint year, where <var>N = K/2</var>.</div>
   </div>
 
   <div class="eqn">
     <div class="eqm">
       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
-          <mi>f</mi><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>N</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo>
+          <mtable columnalign="left" rowspacing="0">
+          <mtr><mtd><mrow displaystyle="true">
+            <mi>f</mi><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>N</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo>
           <mo>=</mo>
           <mfrac>
             <mrow><mi>d</mi><mi>N</mi></mrow>
@@ -486,18 +490,22 @@ html,body{
           <mo lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo>
           <mfrac><mrow><mi>N</mi></mrow><mrow><mi>K</mi></mrow></mfrac>
           <mo lspace="0" rspace="0">)</mo>
-          <mo>,</mo><mspace width="2em"/>
-          <msup><mi>f</mi><mo>′</mo></msup>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <msup><mi>f</mi><mo>′</mo></msup>
           <mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo>
           <mn>0</mn><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo>
           <mo>=</mo><mi>r</mi><mo>&gt;</mo><mn>0</mn>
           <mspace width="0.28em"/><mtext>(unstable)</mtext>
-          <mo>,</mo><mspace width="2em"/>
-          <msup><mi>f</mi><mo>′</mo></msup>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <msup><mi>f</mi><mo>′</mo></msup>
           <mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo>
           <mi>K</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo>
           <mo>=</mo><mo>−</mo><mi>r</mi><mo>&lt;</mo><mn>0</mn>
           <mspace width="0.28em"/><mtext>(stable)</mtext>
+          </mrow></mtd></mtr>
+        </mtable>
         </mrow>
       </math>
     </div>
@@ -512,7 +520,9 @@ html,body{
     <div class="eqm">
       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
-          <mi>N</mi>
+          <mtable columnalign="left" rowspacing="0">
+          <mtr><mtd><mrow displaystyle="true">
+            <mi>N</mi>
           <mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo>
           <mi>t</mi>
           <mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo>
@@ -533,14 +543,17 @@ html,body{
               </msup>
             </mrow>
           </mfrac>
-          <mo>,</mo><mspace width="2em"/>
-          <munder><mi mathvariant="normal">max</mi><mi>N</mi></munder>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <munder><mi mathvariant="normal">max</mi><mi>N</mi></munder>
           <mfrac>
             <mrow><mi>d</mi><mi>N</mi></mrow>
             <mrow><mi>d</mi><mi>t</mi></mrow>
           </mfrac>
           <mo>=</mo>
           <mfrac><mrow><mi>r</mi><mi>K</mi></mrow><mrow><mn>4</mn></mrow></mfrac>
+          </mrow></mtd></mtr>
+        </mtable>
         </mrow>
       </math>
     </div>
@@ -550,31 +563,23 @@ html,body{
   <h3 class="part">Part 2. Monte Carlo simulation</h3>
 
   <div class="variable-list">
-    <div><var>dᵢ</var> : the shortest distance from logistics building <var>i</var> to a qualifying residential cell.</div>
-    <div><var>i</var> : the index identifying a logistics building.</div>
-    <div><var>j</var> : the index identifying a population grid cell.</div>
-    <div><var>popⱼ</var> : the population of grid cell <var>j</var>.</div>
-    <div><var>θ</var> : the minimum population threshold for a cell to be considered residential.</div>
-    <div><var>xᵢ</var> : the spatial coordinates of logistics building <var>i</var>.</div>
-    <div><var>cⱼ</var> : the centre coordinates of population grid cell <var>j</var>.</div>
-    <div><var>‖xᵢ − cⱼ‖</var> : the Euclidean distance between building <var>i</var> and cell centre <var>j</var>.</div>
-    <div><var>T</var> : the median distance across all logistics buildings in one simulation.</div>
-    <div><var>n</var> : the number of logistics buildings included in the calculation.</div>
-    <div><var>B</var> : the number of Monte Carlo random simulations (2,000 in this project).</div>
-    <div><var>s</var> : the sample standard deviation of the simulated statistics.</div>
-    <div><var>SE</var> : the standard error of the simulated mean, calculated as <var>s/√B</var>.</div>
-    <div><var>Aⱼ</var> : the area of industrial estate <var>j</var>.</div>
-    <div><var>Aₖ</var> : the area of industrial estate <var>k</var>.</div>
-    <div><var>m</var> : the total number of industrial estates or the number of hypothesis tests, depending on the formula.</div>
-    <div><var>k(i)</var> : the industrial estate containing building <var>i</var>.</div>
-    <div><var>f(x)</var> : the probability density used to generate a random location <var>x</var> under a null model.</div>
+    <div><var>d<sub>i</sub></var> : distance from building <var>i</var> to the nearest residential cell.</div>
+    <div><var>x<sub>i</sub></var>, <var>c<sub>j</sub></var> : location of building <var>i</var>; centre of cell <var>j</var>.</div>
+    <div><var>pop<sub>j</sub></var>, <var>θ</var> : population of cell <var>j</var>; minimum to count as residential.</div>
+    <div><var>T</var> : median of the <var>n</var> distances.</div>
+    <div><var>B</var>, <var>s</var>, <var>SE</var> : number of simulations (2,000), their standard deviation, standard error.</div>
+    <div><var>A<sub>k</sub></var>, <var>k(i)</var> : area of estate <var>k</var>; estate of building <var>i</var>.</div>
+    <div><var>m</var> : number of estates in (4); number of tests in (5).</div>
+    <div><var>f(x)</var> : probability density of a random location under a null model.</div>
   </div>
 
   <div class="eqn">
     <div class="eqm">
       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
-          <msub><mi>d</mi><mi>i</mi></msub>
+          <mtable columnalign="left" rowspacing="0">
+          <mtr><mtd><mrow displaystyle="true">
+            <msub><mi>d</mi><mi>i</mi></msub>
           <mo>=</mo>
           <munder>
             <mi mathvariant="normal">min</mi>
@@ -589,20 +594,24 @@ html,body{
           <mo>−</mo>
           <msub><mi>c</mi><mi>j</mi></msub>
           <mo stretchy="false" lspace="0" rspace="0">‖</mo>
-          <mo>,</mo><mspace width="2em"/>
-          <mi>T</mi><mo>=</mo>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <mi>T</mi><mo>=</mo>
           <mi mathvariant="normal">median</mi>
           <mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo>
           <msub><mi>d</mi><mn>1</mn></msub>
           <mo>,</mo><mo>…</mo><mo>,</mo>
           <msub><mi>d</mi><mi>n</mi></msub>
           <mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo>
-          <mo>,</mo><mspace width="2em"/>
-          <mi mathvariant="normal">SE</mi><mo>=</mo>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <mi mathvariant="normal">SE</mi><mo>=</mo>
           <mfrac>
             <mrow><mi>s</mi></mrow>
             <mrow><msqrt><mrow><mi>B</mi></mrow></msqrt></mrow>
           </mfrac>
+          </mrow></mtd></mtr>
+        </mtable>
         </mrow>
       </math>
     </div>
@@ -617,7 +626,9 @@ html,body{
     <div class="eqm">
       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
-          <mtext>N1a: </mtext>
+          <mtable columnalign="left" rowspacing="0">
+          <mtr><mtd><mrow displaystyle="true">
+            <mtext>N1a:</mtext><mspace width="0.6em"/>
           <mi>f</mi>
           <mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo>
           <mi>x</mi>
@@ -630,8 +641,9 @@ html,body{
               <msub><mi>A</mi><mi>j</mi></msub>
             </mrow>
           </mfrac>
-          <mo>,</mo><mspace width="1.5em"/>
-          <mtext>N1b: </mtext>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <mtext>N1b:</mtext><mspace width="0.6em"/>
           <mi>f</mi>
           <mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo>
           <mi>x</mi>
@@ -641,8 +653,9 @@ html,body{
             <mrow><mn>1</mn></mrow>
             <mrow><mi>m</mi><msub><mi>A</mi><mi>k</mi></msub></mrow>
           </mfrac>
-          <mo>,</mo><mspace width="1.5em"/>
-          <mtext>N2: </mtext>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <mtext>N2:</mtext><mspace width="0.6em"/>
           <mi>f</mi>
           <mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo>
           <mi>x</mi>
@@ -662,6 +675,8 @@ html,body{
               </msub>
             </mrow>
           </mfrac>
+          </mrow></mtd></mtr>
+        </mtable>
         </mrow>
       </math>
     </div>
@@ -669,14 +684,10 @@ html,body{
   </div>
 
   <div class="variable-list">
-    <div><var>R</var> : the ratio of the observed median distance to the mean median distance under a null model.</div>
-    <div><var>T<sub>obs</sub></var> : the observed median distance calculated from the actual building locations.</div>
-    <div><var>T̄₀</var> : the average median distance across the Monte Carlo simulations under a null model.</div>
-    <div><var>p<sub>closer</sub></var> : the empirical probability of obtaining a simulated median distance at least as small as the observed value.</div>
-    <div><var>p<sub>farther</sub></var> : the empirical probability of obtaining a simulated median distance at least as large as the observed value.</div>
-    <div><var>p₂</var> : the two-sided empirical p-value.</div>
-    <div><var>p<sub>adj</sub></var> : the p-value adjusted for multiple hypothesis tests using the Bonferroni method.</div>
-    <div><var>p</var> : the unadjusted p-value for an individual test.</div>
+    <div><var>R</var> : observed median / mean simulated median.</div>
+    <div><var>T<sub>obs</sub></var>, <var>T̄₀</var> : observed median; mean of the simulated medians.</div>
+    <div><var>p<sub>closer</sub></var>, <var>p<sub>farther</sub></var> : share of simulations at least as close / as far as observed.</div>
+    <div><var>p₂</var>, <var>p<sub>adj</sub></var> : two-sided p-value; Bonferroni-adjusted p-value.</div>
   </div>
 
   <p class="text">
@@ -687,7 +698,9 @@ html,body{
     <div class="eqm">
       <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
-          <mi>R</mi><mo>=</mo>
+          <mtable columnalign="left" rowspacing="0">
+          <mtr><mtd><mrow displaystyle="true">
+            <mi>R</mi><mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -702,8 +715,9 @@ html,body{
               </msub>
             </mrow>
           </mfrac>
-          <mo>,</mo><mspace width="2em"/>
-          <msub><mi>p</mi><mn>2</mn></msub>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <msub><mi>p</mi><mn>2</mn></msub>
           <mo>=</mo>
           <mi mathvariant="normal">min</mi>
           <mo>{</mo><mn>1</mn><mo>,</mo>
@@ -715,14 +729,18 @@ html,body{
           <mo>,</mo><mspace width="0.17em"/>
           <msub><mi>p</mi><mrow><mi mathvariant="normal">farther</mi></mrow></msub>
           <mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo>
-          <mo>}</mo><mo>,</mo><mspace width="2em"/>
-          <msub><mi>p</mi><mrow><mi mathvariant="normal">adj</mi></mrow></msub>
+          <mo>}</mo>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow displaystyle="true">
+            <msub><mi>p</mi><mrow><mi mathvariant="normal">adj</mi></mrow></msub>
           <mo>=</mo>
           <mi mathvariant="normal">min</mi>
           <mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo>
           <mn>1</mn><mo>,</mo><mspace width="0.28em"/>
           <mi>m</mi><mi>p</mi>
           <mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo>
+          </mrow></mtd></mtr>
+        </mtable>
         </mrow>
       </math>
     </div>
