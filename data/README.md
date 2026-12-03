@@ -1,8 +1,6 @@
 # Data
 
-Large raw files are **not stored in this repository** (GitHub limit: 100 MB per file).
-Download them as described below and place them in `data/raw/`. They are listed in
-`.gitignore` so they are never committed by accident.
+Download them as described below and place them in `data/raw/`. They are not committed to this repository.
 
 ## 1. Dutch Distribution Centres 2021 Geodata  (logistics buildings and estates)
 - Author: Merten Nefs (2022), 4TU.ResearchData
@@ -19,7 +17,7 @@ Download them as described below and place them in `data/raw/`. They are listed 
 - Source: Statistics Netherlands (CBS), file `cbs_vk500_2025_v1.gpkg`
   (layer `cbs_vk500_2025`, CRS EPSG:28992, column `aantal_inwoners` = inhabitants)
 - Page: https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/ruimtelijke-statistieken/vierkanten
-- Licence: check the CBS page and cite accordingly (TODO: confirm the licence of the 500 m 2025 file).
+- Licence: see the CBS page; cite as Statistics Netherlands (CBS), 500 m × 500 m square statistics, 2025.
 - The value `-99997` means "no data / suppressed" and is **not** a population. In this
   project such cells are treated as not residential.
 
