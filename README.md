@@ -174,7 +174,6 @@ checked the methods and results myself and can explain each step.
 ## 9. Licence and citation
 
 The dataset of Nefs (2022) is CC BY-SA 4.0; derived data in this repository follow the same licence.
-Code licence: _TODO: choose (for example MIT)_.
 
 > Nefs, M. (2022). *Dutch Distribution Centres 2021 Geodata*. 4TU.ResearchData. Dataset.
 > https://doi.org/10.4121/19361018
